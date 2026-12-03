@@ -103,7 +103,6 @@ export default function ShowCard({
                 className="aspect-[4/5] w-full object-cover object-top"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/70 to-transparent p-4">
-                <p className="font-sans text-[10px] font-black uppercase tracking-[0.25em] text-white/60">Event Flyer</p>
                 <p className="mt-2 whitespace-nowrap font-display text-sm font-black uppercase tracking-tight text-white">Tap To Enlarge</p>
               </div>
             </button>
