@@ -28,7 +28,7 @@ export default function Booking() {
               Coming soon. Use the booking form above or contact us for media assets and press inquiries.
             </p>
             <a
-              href="mailto:sj@shelleyjames.com"
+              href="mailto:shelleyjames103@gmail.com"
               className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-8 py-4 font-sans text-xs font-black uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-black"
             >
               Email Shelley James

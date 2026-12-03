@@ -166,7 +166,7 @@ function RouteSeo() {
       description: seo.description,
       url: canonicalUrl,
       image: imageUrl,
-      email: 'booking@satinloveorchestra.com',
+      email: 'shelleyjames103@gmail.com',
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Portland',
