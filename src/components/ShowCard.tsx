@@ -35,7 +35,7 @@ export default function ShowCard({
       <div
         className={`rounded-3xl border transition-all duration-500 group ${
           isFeatured
-            ? 'border-red-500/30 bg-gradient-to-br from-red-500/10 via-white/5 to-blue-500/10 p-5 sm:p-6'
+            ? 'border-white/10 bg-gradient-to-br from-rose-950/40 via-neutral-900 to-slate-900 p-5 sm:p-6'
             : 'border-white/10 bg-white/5 p-6 sm:p-8 hover:border-white/30'
         }`}
       >
@@ -54,11 +54,6 @@ export default function ShowCard({
             <div className="flex-1">
               <div className="flex flex-col gap-3">
                 <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
-                  {isFeatured ? (
-                    <span className="rounded-full border border-red-400/40 bg-red-400/10 px-3 py-1 font-sans text-[10px] font-black uppercase tracking-[0.25em] text-red-200">
-                      Featured Event
-                    </span>
-                  ) : null}
                   {badgeLabel ? (
                     <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 font-sans text-[10px] font-black uppercase tracking-[0.25em] text-emerald-300">
                       {badgeLabel}
@@ -66,7 +61,7 @@ export default function ShowCard({
                   ) : null}
                 </div>
                 <h3 className="font-display text-2xl text-white font-black tracking-tighter uppercase">{venue}</h3>
-                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-2 text-white/40">
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-2 text-white/60">
                   <div className="flex items-center gap-2">
                     <Clock size={16} />
                     <span className="font-sans font-bold text-xs uppercase tracking-widest">{time}</span>
@@ -74,7 +69,7 @@ export default function ShowCard({
                 </div>
               </div>
 
-              <div className="mt-4 flex items-center justify-center sm:justify-start gap-2 text-white/40">
+              <div className="mt-4 flex items-center justify-center sm:justify-start gap-2 text-white/60">
                 <MapPin size={16} />
                 <span className="font-sans font-bold text-xs uppercase tracking-widest">{city}</span>
               </div>
@@ -109,7 +104,7 @@ export default function ShowCard({
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/70 to-transparent p-4">
                 <p className="font-sans text-[10px] font-black uppercase tracking-[0.25em] text-white/60">Event Flyer</p>
-                <p className="mt-2 font-display text-lg font-black uppercase tracking-tight text-white">Tap To Enlarge</p>
+                <p className="mt-2 whitespace-nowrap font-display text-sm font-black uppercase tracking-tight text-white">Tap To Enlarge</p>
               </div>
             </button>
           ) : null}

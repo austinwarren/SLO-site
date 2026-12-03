@@ -5,7 +5,7 @@ import ShowCard from '../components/ShowCard';
 
 export default function Home() {
   const coverImage = `${import.meta.env.BASE_URL}images/home%20page/cover.jpg`;
-  const julyFourthFlyer = `${import.meta.env.BASE_URL}images/SLO%20JULY%204%202026%20POSTER.jpg`;
+  const nyeFlyer = `${import.meta.env.BASE_URL}images/home%20page/nye.png`;
   const audioTrack = `${import.meta.env.BASE_URL}audio/Love%20O'Clock.mp3`;
 
   return (
@@ -73,34 +73,15 @@ export default function Home() {
 
           <div className="grid grid-cols-1 gap-4 max-w-4xl mx-auto">
             <ShowCard
-              date="JULY 04"
-              city="Island Park, Springfield, OR"
-              venue="Lights of Liberty"
-              time="7:00-9:30 PM"
-              details="Satin Love Orchestra headlines the Lights of Liberty celebration, with fireworks immediately afterward. Shelley James & Agents of Unity open the evening from 5:00-6:00 PM."
-              flyerImage={julyFourthFlyer}
-              flyerAlt="Lights of Liberty July 4, 2026 flyer featuring Satin Love Orchestra and Agents of Unity"
-              ticketUrl="https://www.subutil.com/light-of-liberty-tickets/"
-              ticketLabel="View Event"
-            />
-            <ShowCard
-              date="JULY 10"
-              city="Oregon Zoo, Portland, OR"
-              venue="Zoo Nights"
-              time="6:30-8:30 PM"
-              details="Summer evening set at the Oregon Zoo as part of the Zoo Nights concert series."
-              ticketUrl="https://shop.oregonzoo.org/events/55b2c755-d155-a0b2-5b72-51cea39df45e"
-              ticketLabel="View Event"
-            />
-            <ShowCard
-              date="AUG 09"
-              city="Emerald Park, Eugene, OR"
-              venue="Emerald Park Concert"
-              time="4:00-7:00 PM"
-              badgeLabel="Free Show"
-              details="Free outdoor show in Eugene with three full hours of Satin Love Orchestra disco and funk in the park."
-              ticketUrl="https://www.rrpark.org/2026-08-09-satin-love-orchestra"
-              ticketLabel="View Event"
+              date="Dec 31"
+              city="Graduate by Hilton · Eugene, OR"
+              venue="NEW YEAR'S EVE 2026 — A SEA OF COLOR"
+              time="8 PM – 12:30 AM"
+              details="Celebrate 30 years of Satin Love Orchestra with two live sets, two New Year's countdowns, and an all-new SLO afterparty. Tickets are $89 per person; ages 21+."
+              flyerImage={nyeFlyer}
+              flyerAlt="Satin Love Orchestra's 30th Fantastic Voyage New Year's Eve 2026 event poster"
+              ticketUrl="https://satinlove2026.eventbrite.com/"
+              ticketLabel="Get Tickets"
             />
           </div>
         </div>
