@@ -33,6 +33,18 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.booking-date-input {
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+@media (max-width: 639px) {
+  .booking-date-input {
+    inline-size: -webkit-fill-available;
+  }
+}
+
 .nye-promo-bar {
   background: linear-gradient(90deg, #d92378 0%, #f04a6d 48%, #e98a35 100%);
   color: #fff8ed;
