@@ -1,7 +1,56 @@
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Star } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import ShowCard from '../components/ShowCard';
+
+const eventStart = new Date('2026-12-31T20:00:00-08:00').getTime();
+
+function getCountdown() {
+  const totalSeconds = Math.max(0, Math.floor((eventStart - Date.now()) / 1000));
+
+  return {
+    days: Math.floor(totalSeconds / 86400),
+    hours: Math.floor((totalSeconds % 86400) / 3600),
+    minutes: Math.floor((totalSeconds % 3600) / 60),
+    seconds: totalSeconds % 60,
+  };
+}
+
+function EventCountdown() {
+  const [countdown, setCountdown] = useState(getCountdown);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => setCountdown(getCountdown()), 1000);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  const units = [
+    ['Days', countdown.days],
+    ['Hours', countdown.hours],
+    ['Minutes', countdown.minutes],
+    ['Seconds', countdown.seconds],
+  ] as const;
+
+  return (
+    <div
+      role="timer"
+      aria-label={`${countdown.days} days, ${countdown.hours} hours, ${countdown.minutes} minutes, and ${countdown.seconds} seconds until New Year's Eve 2026`}
+      className="mx-auto mt-6 grid max-w-md grid-cols-4 gap-2 sm:gap-5"
+    >
+      {units.map(([label, value]) => (
+        <div key={label} className="text-center">
+          <div className="font-display text-2xl font-black tabular-nums text-white sm:text-3xl">
+            {String(value).padStart(2, '0')}
+          </div>
+          <div className="mt-1 font-sans text-[10px] font-bold uppercase tracking-wider text-white/60 sm:text-xs">
+            {label}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function Home() {
   const coverImage = `${import.meta.env.BASE_URL}images/home%20page/cover.jpg`;
@@ -68,7 +117,8 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10 sm:mb-16 text-center">
             <h2 className="font-display text-4xl sm:text-6xl text-white mb-4 font-black tracking-tighter">CATCH THE LOVE LIVE</h2>
-            <p className="font-sans text-white/40 max-w-md mx-auto">Experience the Orchestra magic at these upcoming public performances.</p>
+            <p className="font-sans text-white/60 max-w-md mx-auto">Counting down to 30 years of SLO.</p>
+            <EventCountdown />
           </div>
 
           <div className="grid grid-cols-1 gap-4 max-w-4xl mx-auto">
