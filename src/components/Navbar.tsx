@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Calendar, Home, Image as ImageIcon, Menu, MicVocal, Music, X } from 'lucide-react';
+import { Calendar, ExternalLink, Home, Image as ImageIcon, Menu, MicVocal, Music, X } from 'lucide-react';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -16,6 +16,32 @@ export default function Navbar() {
 
   return (
     <nav className="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+      <a
+        href="https://satinlove2026.eventbrite.com/"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Celebrate 30 Years of SLO This NYE · Get Tickets"
+        className="nye-promo-bar block h-7 overflow-hidden font-sans text-[11px] font-black leading-none transition-[filter] hover:brightness-110 sm:text-xs"
+      >
+        <span aria-hidden="true" className="nye-promo-track h-full">
+          {[0, 1].map((group) => (
+            <span key={group} className="nye-promo-group">
+              {[0, 1, 2].map((message) => (
+                <span key={message} className="nye-promo-message">
+                  <span>Celebrating 30 Years of SLO</span>
+                  <span className="nye-promo-separator">·</span>
+                  <span>New Year&apos;s Eve 2026</span>
+                  <span className="nye-promo-separator">·</span>
+                  <span>Get Tickets</span>
+                  <ExternalLink className="shrink-0" size={11} />
+                  <span className="nye-promo-sparkle">✦</span>
+                </span>
+              ))}
+            </span>
+          ))}
+        </span>
+      </a>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-20 items-center">
           <Link to="/" className="flex items-center space-x-2">
@@ -62,7 +88,7 @@ export default function Navbar() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.12, ease: 'linear' }}
               onClick={() => setIsOpen(false)}
-              className="fixed inset-0 top-20 z-40 bg-black/50 md:hidden"
+              className="fixed inset-x-0 bottom-0 top-[108px] z-40 bg-black/50 md:hidden"
             />
             <motion.div
               initial={{ opacity: 0, y: -8 }}
