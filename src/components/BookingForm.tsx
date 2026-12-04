@@ -118,12 +118,12 @@ export default function BookingForm() {
               className="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 focus:border-white outline-none transition-all font-sans text-white placeholder:text-white/20"
             />
           </div>
-          <div className="space-y-2">
+          <div className="min-w-0 space-y-2">
             <label className="font-sans text-[10px] font-bold tracking-widest text-white/40 ml-2 uppercase">EVENT DATE</label>
             <input 
               type="date" 
               name="date"
-              className="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 focus:border-white outline-none transition-all font-sans text-white"
+              className="block w-full min-w-0 max-w-full box-border px-6 py-4 rounded-2xl bg-white/5 border border-white/10 focus:border-white outline-none transition-all font-sans text-white"
             />
           </div>
         </div>

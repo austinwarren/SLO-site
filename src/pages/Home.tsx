@@ -115,7 +115,7 @@ export default function Home() {
       {/* Featured Show Section */}
       <section id="catch-the-love-live" className="py-20 sm:py-32 bg-neutral-950 border-y border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 sm:mb-16 text-center">
+          <div className="mb-6 sm:mb-10 text-center">
             <h2 className="font-display text-4xl sm:text-6xl text-white mb-4 font-black tracking-tighter">CATCH THE LOVE LIVE</h2>
             <p className="font-sans text-white/60 max-w-md mx-auto">Counting down to 30 years of SLO.</p>
             <EventCountdown />
