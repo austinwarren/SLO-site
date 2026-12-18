@@ -97,7 +97,7 @@ export default function ShowCard({
             <button
               type="button"
               onClick={() => setIsFlyerOpen(true)}
-              aria-label={`Enlarge ${flyerAlt ?? `${venue} flyer`}`}
+              aria-label={`${flyerVideo ? 'Play' : 'Enlarge'} ${flyerAlt ?? `${venue} flyer`}`}
               className="relative mx-auto w-full max-w-[176px] overflow-hidden rounded-[1.5rem] border border-white/15 bg-black/30 text-left transition-transform duration-300 hover:scale-[1.01] hover:border-white/30"
             >
               {flyerVideo ? (
@@ -118,7 +118,7 @@ export default function ShowCard({
               />
               )}
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/70 to-transparent p-4">
-                <p className="mt-2 whitespace-nowrap font-display text-sm font-black uppercase tracking-tight text-white">Tap To Enlarge</p>
+                <p className="mt-2 whitespace-nowrap font-display text-sm font-black uppercase tracking-tight text-white">{flyerVideo ? 'Tap To Play' : 'Tap To Enlarge'}</p>
               </div>
             </button>
           ) : null}
