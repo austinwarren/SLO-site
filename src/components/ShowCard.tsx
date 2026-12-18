@@ -8,6 +8,7 @@ interface ShowCardProps {
   time: string;
   details?: string;
   flyerImage?: string;
+  flyerVideo?: string;
   flyerAlt?: string;
   badgeLabel?: string;
   ticketUrl?: string;
@@ -21,6 +22,7 @@ export default function ShowCard({
   time,
   details,
   flyerImage,
+  flyerVideo,
   flyerAlt,
   badgeLabel,
   ticketUrl,
@@ -28,7 +30,7 @@ export default function ShowCard({
 }: ShowCardProps) {
   const [month, day] = date.split(' ');
   const [isFlyerOpen, setIsFlyerOpen] = useState(false);
-  const isFeatured = Boolean(flyerImage);
+  const isFeatured = Boolean(flyerImage || flyerVideo);
 
   return (
     <>
@@ -91,17 +93,30 @@ export default function ShowCard({
             </div>
           </div>
 
-          {flyerImage ? (
+          {isFeatured ? (
             <button
               type="button"
               onClick={() => setIsFlyerOpen(true)}
+              aria-label={`Enlarge ${flyerAlt ?? `${venue} flyer`}`}
               className="relative mx-auto w-full max-w-[176px] overflow-hidden rounded-[1.5rem] border border-white/15 bg-black/30 text-left transition-transform duration-300 hover:scale-[1.01] hover:border-white/30"
             >
-              <img
+              {flyerVideo ? (
+                <video
+                  src={flyerVideo}
+                  aria-label={flyerAlt ?? `${venue} event video`}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="aspect-[4/5] w-full object-cover object-top"
+                />
+              ) : (
+                <img
                 src={flyerImage}
                 alt={flyerAlt ?? `${venue} flyer`}
                 className="aspect-[4/5] w-full object-cover object-top"
               />
+              )}
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/70 to-transparent p-4">
                 <p className="mt-2 whitespace-nowrap font-display text-sm font-black uppercase tracking-tight text-white">Tap To Enlarge</p>
               </div>
@@ -110,7 +125,7 @@ export default function ShowCard({
         </div>
       </div>
 
-      {flyerImage && isFlyerOpen ? (
+      {isFeatured && isFlyerOpen ? (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
           onClick={() => setIsFlyerOpen(false)}
@@ -123,12 +138,26 @@ export default function ShowCard({
           >
             <X size={20} />
           </button>
-          <img
+          {flyerVideo ? (
+            <video
+              src={flyerVideo}
+              aria-label={flyerAlt ?? `${venue} event video`}
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+              className="max-h-[92vh] max-w-[92vw] rounded-2xl object-contain shadow-2xl"
+              onClick={(event) => event.stopPropagation()}
+            />
+          ) : (
+            <img
             src={flyerImage}
             alt={flyerAlt ?? `${venue} flyer`}
             className="max-h-[92vh] max-w-[92vw] rounded-2xl object-contain shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           />
+          )}
         </div>
       ) : null}
     </>

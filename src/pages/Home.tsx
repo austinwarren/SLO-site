@@ -54,7 +54,7 @@ function EventCountdown() {
 
 export default function Home() {
   const coverImage = `${import.meta.env.BASE_URL}images/home%20page/cover.jpg`;
-  const nyeFlyer = `${import.meta.env.BASE_URL}images/home%20page/nye.png`;
+  const nyeVideo = `${import.meta.env.BASE_URL}images/home%20page/nye30th.mov`;
   const audioTrack = `${import.meta.env.BASE_URL}audio/Love%20O'Clock.mp3`;
 
   return (
@@ -128,8 +128,8 @@ export default function Home() {
               venue="NEW YEAR'S EVE 2026 — A SEA OF COLOR"
               time="8 PM – 12:30 AM"
               details="Celebrate 30 years of Satin Love Orchestra with two live sets, two New Year's countdowns, and an all-new SLO afterparty. Tickets are $89 per person; ages 21+."
-              flyerImage={nyeFlyer}
-              flyerAlt="Satin Love Orchestra's 30th Fantastic Voyage New Year's Eve 2026 event poster"
+              flyerVideo={nyeVideo}
+              flyerAlt="Satin Love Orchestra's 30th Fantastic Voyage New Year's Eve 2026 event video"
               ticketUrl="https://satinlove2026.eventbrite.com/"
               ticketLabel="Get Tickets"
             />
