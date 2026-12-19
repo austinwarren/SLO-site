@@ -3,6 +3,8 @@
 interface ImportMetaEnv {
   readonly VITE_FORMSPREE_ID: string;
   readonly APP_URL: string;
+  readonly VITE_PUBLIC_POSTHOG_PROJECT_TOKEN?: string;
+  readonly VITE_PUBLIC_POSTHOG_HOST?: string;
 }
 
 interface ImportMeta {

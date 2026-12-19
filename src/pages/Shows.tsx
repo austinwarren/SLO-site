@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import posthog from 'posthog-js';
 import BookingForm from '../components/BookingForm';
 
 export default function Booking() {
@@ -29,6 +30,7 @@ export default function Booking() {
             </p>
             <a
               href="mailto:shelleyjames103@gmail.com"
+              onClick={() => posthog.capture('contact_email_clicked', { location: 'press_kit' })}
               className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-8 py-4 font-sans text-xs font-black uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-black"
             >
               Email Shelley James

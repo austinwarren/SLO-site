@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Star } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import posthog from 'posthog-js';
 import ShowCard from '../components/ShowCard';
 
 const eventStart = new Date('2026-12-31T20:00:00-08:00').getTime();
@@ -147,7 +148,7 @@ export default function Home() {
           </p>
           <div className="bg-white/5 border border-white/10 rounded-[2rem] px-6 pt-4 pb-6 sm:px-8 sm:pt-5 sm:pb-8 shadow-2xl">
             <p className="font-sans text-white font-bold text-lg mb-4">Love O&apos;Clock</p>
-            <audio controls className="w-full" preload="none">
+            <audio controls className="w-full" preload="none" onPlay={() => posthog.capture('song_played', { song_title: "Love O'Clock" })}>
               <source src={audioTrack} type="audio/mpeg" />
               Your browser does not support the audio element.
             </audio>

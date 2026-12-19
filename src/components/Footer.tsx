@@ -1,4 +1,5 @@
 import { Facebook, Instagram, Mail } from 'lucide-react';
+import posthog from 'posthog-js';
 
 export default function Footer() {
   return (
@@ -14,7 +15,7 @@ export default function Footer() {
 
           <div>
             <h4 className="font-sans text-[10px] font-bold mb-6 sm:mb-8 tracking-[0.2em] uppercase text-white/40">Connect</h4>
-            <a href="mailto:shelleyjames103@gmail.com" className="flex items-center gap-3 text-sm font-bold hover:text-neutral-400 transition-colors">
+            <a href="mailto:shelleyjames103@gmail.com" onClick={() => posthog.capture('contact_email_clicked', { location: 'footer' })} className="flex items-center gap-3 text-sm font-bold hover:text-neutral-400 transition-colors">
               <Mail size={18} className="text-white/40" />
               shelleyjames103@gmail.com
             </a>
@@ -22,6 +23,7 @@ export default function Footer() {
               href="https://www.facebook.com/satinloveorchestra"
               target="_blank"
               rel="noreferrer"
+              onClick={() => posthog.capture('social_link_clicked', { network: 'facebook', location: 'footer' })}
               className="mt-5 flex items-center gap-3 text-sm font-bold hover:text-neutral-400 transition-colors"
             >
               <Facebook size={18} className="text-white/40" />
@@ -31,6 +33,7 @@ export default function Footer() {
               href="https://www.instagram.com/satinlove.orchestra/"
               target="_blank"
               rel="noreferrer"
+              onClick={() => posthog.capture('social_link_clicked', { network: 'instagram', location: 'footer' })}
               className="mt-5 flex items-center gap-3 text-sm font-bold hover:text-neutral-400 transition-colors"
             >
               <Instagram size={18} className="text-white/40" />

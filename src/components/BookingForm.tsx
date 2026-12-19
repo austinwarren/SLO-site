@@ -1,5 +1,6 @@
 import { useState, FormEvent } from 'react';
 import { Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import posthog from 'posthog-js';
 
 export default function BookingForm() {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -12,6 +13,8 @@ export default function BookingForm() {
     if (!formspreeId) {
       setErrorMessage("Booking form is not configured yet. Please try again soon.");
       setStatus('error');
+      posthog.capture('booking_request_failed', { reason: 'not_configured' });
+      posthog.logger.warn('booking form submitted but form endpoint is not configured');
       return;
     }
 
@@ -33,6 +36,11 @@ export default function BookingForm() {
       });
 
       if (response.ok) {
+        posthog.capture('booking_request_submitted', {
+          has_venue: Boolean(data.venue),
+          has_event_date: Boolean(data.date),
+        });
+        posthog.logger.info('booking request submitted', { status_code: response.status });
         setStatus('success');
         form.reset();
       } else {
@@ -43,10 +51,17 @@ export default function BookingForm() {
           setErrorMessage("Oops! There was a problem submitting your form.");
         }
         setStatus('error');
+        posthog.capture('booking_request_failed', {
+          reason: 'rejected',
+          status_code: response.status,
+        });
+        posthog.logger.error('booking request rejected by form endpoint', { status_code: response.status });
       }
     } catch (error) {
       setErrorMessage("Network error. Please try again later.");
       setStatus('error');
+      posthog.capture('booking_request_failed', { reason: 'network_error' });
+      posthog.logger.error('booking request failed with network error');
     }
   };
 

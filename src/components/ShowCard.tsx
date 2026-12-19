@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Calendar, Clock, ExternalLink, MapPin, X } from 'lucide-react';
+import posthog from 'posthog-js';
 
 interface ShowCardProps {
   date: string;
@@ -85,6 +86,7 @@ export default function ShowCard({
                   href={ticketUrl}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => posthog.capture('ticket_link_clicked', { venue, city, show_date: date })}
                   className="mt-5 inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 font-sans text-[11px] font-black uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-black sm:justify-start"
                 >
                   {ticketLabel ?? 'Event Tickets'} <ExternalLink size={14} />
@@ -96,7 +98,15 @@ export default function ShowCard({
           {isFeatured ? (
             <button
               type="button"
-              onClick={() => setIsFlyerOpen(true)}
+              onClick={() => {
+                setIsFlyerOpen(true);
+                posthog.capture('show_flyer_opened', {
+                  venue,
+                  city,
+                  show_date: date,
+                  media_type: flyerVideo ? 'video' : 'image',
+                });
+              }}
               aria-label={`${flyerVideo ? 'Play' : 'Enlarge'} ${flyerAlt ?? `${venue} flyer`}`}
               className="relative mx-auto w-full max-w-[176px] overflow-hidden rounded-[1.5rem] border border-white/15 bg-black/30 text-left transition-transform duration-300 hover:scale-[1.01] hover:border-white/30"
             >

@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { Music as MusicIcon, Youtube, Disc } from 'lucide-react';
 import { Link } from 'react-router';
+import posthog from 'posthog-js';
 
 export default function PlaylistPage() {
   const playlists = [
@@ -112,6 +113,7 @@ export default function PlaylistPage() {
                         href={section.videoWatchUrl}
                         target="_blank"
                         rel="noreferrer"
+                        onClick={() => posthog.capture('youtube_video_link_clicked', { video_title: section.videoTitle, era: section.era })}
                         className="inline-flex items-center gap-2 text-[10px] font-black tracking-[0.2em] uppercase text-white/60 hover:text-white transition-colors"
                       >
                         <Youtube size={16} />
