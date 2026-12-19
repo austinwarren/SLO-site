@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Calendar, ExternalLink, Home, Image as ImageIcon, Menu, MicVocal, Music, X } from 'lucide-react';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import posthog from 'posthog-js';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -18,6 +19,7 @@ export default function Navbar() {
     <nav className="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
       <a
         href="https://satinlove2026.eventbrite.com/"
+        onClick={() => posthog.capture('ticket_link_clicked', { source: 'announcement_bar' })}
         target="_blank"
         rel="noreferrer"
         aria-label="Celebrate 30 Years of SLO This NYE · Get Tickets"

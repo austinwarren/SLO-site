@@ -86,7 +86,7 @@ export default function ShowCard({
                   href={ticketUrl}
                   target="_blank"
                   rel="noreferrer"
-                  onClick={() => posthog.capture('ticket_link_clicked', { venue, city, show_date: date })}
+                  onClick={() => posthog.capture('ticket_link_clicked', { venue, city, show_date: date, source: 'event_card' })}
                   className="mt-5 inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 font-sans text-[11px] font-black uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-black sm:justify-start"
                 >
                   {ticketLabel ?? 'Event Tickets'} <ExternalLink size={14} />
