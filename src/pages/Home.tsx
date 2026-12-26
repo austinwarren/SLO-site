@@ -4,6 +4,7 @@ import { ArrowRight, Star } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import posthog from 'posthog-js';
 import ShowCard from '../components/ShowCard';
+import Newsletter from '../components/Newsletter';
 
 const eventStart = new Date('2026-12-31T20:00:00-08:00').getTime();
 
@@ -155,6 +156,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <Newsletter />
     </div>
   );
 }

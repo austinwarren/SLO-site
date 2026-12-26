@@ -11,6 +11,11 @@ if (import.meta.env.PROD && posthogToken && posthogHost) {
   posthog.init(posthogToken, {
     api_host: posthogHost,
     defaults: '2026-08-30',
+    session_recording: {
+      // MailerLite's JSONP request includes the email in its URL.
+      maskCapturedNetworkRequestFn: (request) =>
+        request.name.startsWith('https://assets.mailerlite.com/jsonp/') ? null : request,
+    },
     logs: {
       serviceName: 'satinlove-web',
       environment: import.meta.env.MODE,

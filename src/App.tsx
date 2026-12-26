@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import Newsletter from './components/Newsletter';
 import Home from './pages/Home';
 import Music from './pages/Music';
 import Shows from './pages/Shows';
@@ -18,6 +19,11 @@ const routeSeo: Record<
       'Satin Love Orchestra is a Portland and Eugene, Oregon disco funk band bringing live 70s dance music, funk, and disco energy to weddings, festivals, venues, and private events.',
     keywords:
       'Portland band, Eugene band, Oregon band, disco band, funk band, disco funk band, live music Oregon, dance band Oregon, Portland disco band, Eugene disco band',
+  },
+  '/newsletter': {
+    title: 'Newsletter | Satin Love Orchestra',
+    description: 'Be the first to hear about upcoming shows, special events, and all things SLO.',
+    keywords: 'Satin Love Orchestra newsletter, SLO shows, Oregon disco funk events',
   },
   '/playlist': {
     title: 'Playlist | Satin Love Orchestra Disco & Funk Band',
@@ -194,6 +200,7 @@ export default function App() {
         <main className="flex-grow">
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/newsletter" element={<Newsletter standalone />} />
             <Route path="/playlist" element={<Music />} />
             <Route path="/booking" element={<Shows />} />
             <Route path="/gallery" element={<Gallery />} />
