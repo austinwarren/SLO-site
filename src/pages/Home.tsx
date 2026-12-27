@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Star } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Star } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import posthog from 'posthog-js';
 import ShowCard from '../components/ShowCard';
@@ -155,12 +155,14 @@ export default function Home() {
               Your browser does not support the audio element.
             </audio>
           </div>
-          <p className="mt-5 text-white/70">
-            Wanna hear the rest of the album?{' '}
-            <Link to="/album/" className="inline-block py-3 font-bold text-white underline underline-offset-4 hover:text-neutral-300">
-              Listen here
-            </Link>
-          </p>
+          <p className="mt-5 text-white/70">Want to hear the rest of the album?</p>
+          <Link
+            to="/album/"
+            className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 font-semibold text-black transition-colors hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            Listen to the Full Album
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
         </div>
       </section>
       <Newsletter />
