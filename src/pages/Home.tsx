@@ -57,7 +57,8 @@ function EventCountdown() {
 export default function Home() {
   const coverImage = `${import.meta.env.BASE_URL}images/home%20page/cover.jpg`;
   const nyeVideo = `${import.meta.env.BASE_URL}images/home%20page/nye30th.mov`;
-  const audioTrack = `${import.meta.env.BASE_URL}audio/Love%20O'Clock.mp3`;
+  const songTitle = 'Funkafobia';
+  const audioTrack = `${import.meta.env.BASE_URL}audio/SLO%20Album/02%20Funkafobia.m4a`;
 
   return (
     <div className="flex flex-col bg-black text-white">
@@ -148,12 +149,18 @@ export default function Home() {
             Experience the sound of Satin Love through one of our original songs.
           </p>
           <div className="bg-white/5 border border-white/10 rounded-[2rem] px-6 pt-4 pb-6 sm:px-8 sm:pt-5 sm:pb-8 shadow-2xl">
-            <p className="font-sans text-white font-bold text-lg mb-4">Love O&apos;Clock</p>
-            <audio controls className="w-full" preload="none" onPlay={() => posthog.capture('song_played', { song_title: "Love O'Clock" })}>
-              <source src={audioTrack} type="audio/mpeg" />
+            <p className="font-sans text-white font-bold text-lg mb-4">{songTitle}</p>
+            <audio controls className="w-full" preload="none" onPlay={() => posthog.capture('song_played', { song_title: songTitle })}>
+              <source src={audioTrack} type="audio/mp4" />
               Your browser does not support the audio element.
             </audio>
           </div>
+          <p className="mt-5 text-white/70">
+            Wanna hear the rest of the album?{' '}
+            <Link to="/album/" className="inline-block py-3 font-bold text-white underline underline-offset-4 hover:text-neutral-300">
+              Listen here
+            </Link>
+          </p>
         </div>
       </section>
       <Newsletter />

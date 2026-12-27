@@ -12,6 +12,7 @@ export default defineConfig(({mode}) => {
       rollupOptions: {
         input: {
           home: path.resolve(__dirname, 'index.html'),
+          album: path.resolve(__dirname, 'album/index.html'),
           newsletter: path.resolve(__dirname, 'newsletter/index.html'),
         },
       },

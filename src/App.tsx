@@ -5,6 +5,7 @@ import Footer from './components/Footer';
 import Newsletter from './components/Newsletter';
 import Home from './pages/Home';
 import Music from './pages/Music';
+import Album from './pages/Album';
 import Shows from './pages/Shows';
 import Gallery from './pages/Gallery';
 import About from './pages/History';
@@ -19,6 +20,11 @@ const routeSeo: Record<
       'Satin Love Orchestra is a Portland and Eugene, Oregon disco funk band bringing live 70s dance music, funk, and disco energy to weddings, festivals, venues, and private events.',
     keywords:
       'Portland band, Eugene band, Oregon band, disco band, funk band, disco funk band, live music Oregon, dance band Oregon, Portland disco band, Eugene disco band',
+  },
+  '/album': {
+    title: 'Album | Satin Love Orchestra',
+    description: 'Listen to all 12 original tracks by Satin Love Orchestra, including Funkafobia and Love O’Clock.',
+    keywords: 'Satin Love Orchestra album, Funkafobia, Love O’Clock, disco funk',
   },
   '/newsletter': {
     title: 'Newsletter | Satin Love Orchestra',
@@ -117,7 +123,7 @@ function RouteSeo() {
   useEffect(() => {
     const route = pathname.replace(/\/$/, '') || '/';
     const seo = routeSeo[route] ?? routeSeo['/'];
-    const canonicalPath = route === '/newsletter' ? '/newsletter/' : pathname;
+    const canonicalPath = route === '/newsletter' || route === '/album' ? `${route}/` : pathname;
     const canonicalUrl = new URL(canonicalPath, window.location.origin).toString();
     const imageUrl = new URL(
       `${import.meta.env.BASE_URL}images/home%20page/cover.jpg`,
@@ -203,6 +209,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/newsletter" element={<Newsletter standalone />} />
+            <Route path="/album" element={<Album />} />
             <Route path="/playlist" element={<Music />} />
             <Route path="/booking" element={<Shows />} />
             <Route path="/gallery" element={<Gallery />} />
