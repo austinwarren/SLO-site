@@ -115,8 +115,10 @@ function RouteSeo() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const seo = routeSeo[pathname] ?? routeSeo['/'];
-    const canonicalUrl = new URL(pathname, window.location.origin).toString();
+    const route = pathname.replace(/\/$/, '') || '/';
+    const seo = routeSeo[route] ?? routeSeo['/'];
+    const canonicalPath = route === '/newsletter' ? '/newsletter/' : pathname;
+    const canonicalUrl = new URL(canonicalPath, window.location.origin).toString();
     const imageUrl = new URL(
       `${import.meta.env.BASE_URL}images/home%20page/cover.jpg`,
       window.location.origin,
