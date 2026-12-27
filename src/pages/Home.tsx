@@ -155,7 +155,7 @@ export default function Home() {
               Your browser does not support the audio element.
             </audio>
           </div>
-          <p className="mt-5 text-white/70">Want to hear the rest of the album?</p>
+          <p className="mt-5 text-white/70">Want to hear the rest?</p>
           <Link
             to="/album/"
             className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 font-semibold text-black transition-colors hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
