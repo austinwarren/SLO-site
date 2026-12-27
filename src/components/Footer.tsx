@@ -17,7 +17,7 @@ export default function Footer() {
             <h4 className="font-sans text-[10px] font-bold mb-6 sm:mb-8 tracking-[0.2em] uppercase text-white/40">Connect</h4>
             <a href="mailto:shelleyjames103@gmail.com" onClick={() => posthog.capture('contact_email_clicked', { location: 'footer' })} className="flex items-center gap-3 text-sm font-bold hover:text-neutral-400 transition-colors">
               <Mail size={18} className="text-white/40" />
-              shelleyjames103@gmail.com
+              Email
             </a>
             <a
               href="https://www.facebook.com/satinloveorchestra"

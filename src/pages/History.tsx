@@ -85,7 +85,7 @@ export default function HistoryPage() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16 sm:mb-32"
+          className="text-center mb-12 sm:mb-24"
         >
           <h1 className="font-display text-4xl sm:text-7xl text-white mb-6 font-black tracking-tighter uppercase">OUR STORY</h1>
           <p className="font-sans text-lg sm:text-xl text-white/50 max-w-2xl mx-auto">
@@ -94,10 +94,10 @@ export default function HistoryPage() {
         </motion.div>
 
         {/* The Story */}
-        <section className="mb-20 sm:mb-48">
+        <section className="mb-16 sm:mb-34">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-20 items-center">
             <div className="space-y-6 sm:space-y-8">
-              <div className="inline-flex items-center gap-3 text-white/40 font-sans text-[10px] font-black tracking-[0.3em] mb-4 uppercase">
+              <div className="inline-flex items-center gap-3 text-white/40 font-sans text-[10px] font-black tracking-[0.3em] mb-3 uppercase">
                 <History size={16} /> THE EARLY YEARS
               </div>
               <h2 className="font-display text-5xl text-white font-black tracking-tighter uppercase">BORN IN THE LOVE</h2>
@@ -108,10 +108,6 @@ export default function HistoryPage() {
                 infectious grooves, and a high-octane show packed with the decade’s biggest hits.
                 From disco classics to rock anthems and soulful favorites,
                 Satin Love Orchestra keeps crowds dancing all night long.
-              </p>
-              <p className="font-sans text-lg text-white/60 leading-relaxed">
-                On July 4, they bring their “discolicious” sensation to Lights of Liberty at
-                Island Park to celebrate 250 years of the USA. Come celebrate, dance, and Catch the Love!
               </p>
             </div>
             <div>
