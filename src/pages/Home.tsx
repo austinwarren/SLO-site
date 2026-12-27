@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import posthog from 'posthog-js';
 import ShowCard from '../components/ShowCard';
 import Newsletter from '../components/Newsletter';
+import VinylRecord from '../components/VinylRecord';
 
 const eventStart = new Date('2026-12-31T20:00:00-08:00').getTime();
 
@@ -149,7 +150,10 @@ export default function Home() {
             Experience the sound of Satin Love through one of our original songs.
           </p>
           <div className="bg-white/5 border border-white/10 rounded-[2rem] px-6 pt-4 pb-6 sm:px-8 sm:pt-5 sm:pb-8 shadow-2xl">
-            <p className="font-sans text-white font-bold text-lg mb-4">{songTitle}</p>
+            <p className="mb-4 flex items-center justify-center gap-3 font-sans text-lg font-bold text-white">
+              <VinylRecord />
+              {songTitle}
+            </p>
             <audio controls className="w-full" preload="none" onPlay={() => posthog.capture('song_played', { song_title: songTitle })}>
               <source src={audioTrack} type="audio/mp4" />
               Your browser does not support the audio element.

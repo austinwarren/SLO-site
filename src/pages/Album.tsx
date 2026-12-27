@@ -1,21 +1,6 @@
 import { useRef } from 'react';
 import posthog from 'posthog-js';
-
-function VinylRecord() {
-  return (
-    <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" className="shrink-0">
-      <circle cx="16" cy="16" r="15" fill="#111" stroke="#a3a3a3" />
-      <g fill="none" stroke="#525252">
-        <circle cx="16" cy="16" r="12.5" />
-        <circle cx="16" cy="16" r="10.5" />
-        <circle cx="16" cy="16" r="8.5" />
-      </g>
-      <path d="M6 12a11 11 0 0 1 6-6m14 14a11 11 0 0 1-6 6" fill="none" stroke="#bdbdbd" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="16" cy="16" r="6.5" fill="#d4d4d4" />
-      <circle cx="16" cy="16" r="1.5" fill="#111" />
-    </svg>
-  );
-}
+import VinylRecord from '../components/VinylRecord';
 
 const tracks = [
   ['Flyaway', '01 Flyaway'],
@@ -37,10 +22,17 @@ export default function Album() {
 
   return (
     <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-24">
-      <h1 className="mb-10 text-center font-display text-4xl font-black tracking-tighter sm:text-6xl">
-        SATIN LOVE ORCHESTRA
-        <span className="block text-neutral-400">THE ALBUM</span>
-      </h1>
+      <header className="mb-10 text-center">
+        <h1 className="font-display text-4xl font-black tracking-tighter sm:text-6xl">
+          LOVE O&apos;CLOCK
+        </h1>
+        <p className="mt-4 text-sm font-semibold uppercase tracking-wider text-neutral-400">
+          THE OFFICIAL ALBUM · 1997
+        </p>
+        <p className="mt-3 text-base leading-relaxed text-white/70 sm:text-lg">
+          12 original songs blending funk, disco, and soul.
+        </p>
+      </header>
       <ol className="divide-y divide-white/10 rounded-[2rem] border border-white/10 bg-white/5 px-5 sm:px-8">
         {tracks.map(([title, filename]) => (
           <li key={filename} className="grid items-center gap-3 py-5 sm:grid-cols-2 sm:gap-6">

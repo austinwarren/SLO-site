@@ -22,7 +22,7 @@ const routeSeo: Record<
       'Portland band, Eugene band, Oregon band, disco band, funk band, disco funk band, live music Oregon, dance band Oregon, Portland disco band, Eugene disco band',
   },
   '/album': {
-    title: 'Album | Satin Love Orchestra',
+    title: "Love O'Clock | Satin Love Orchestra",
     description: 'Listen to all 12 original tracks by Satin Love Orchestra, including Funkafobia and Love O’Clock.',
     keywords: 'Satin Love Orchestra album, Funkafobia, Love O’Clock, disco funk',
   },
