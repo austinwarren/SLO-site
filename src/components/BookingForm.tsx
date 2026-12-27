@@ -86,7 +86,7 @@ export default function BookingForm() {
 
   return (
     <div className={`bg-white/5 rounded-[3rem] p-6 sm:p-12 shadow-2xl border transition-colors duration-500 ${status === 'error' ? 'border-orange-500/50' : 'border-white/10'}`}>
-      <h2 className="font-display text-4xl text-white mb-2 font-black tracking-tighter uppercase">BOOK THE ORCHESTRA</h2>
+      <h2 className="font-display text-2xl sm:text-3xl text-white mb-2 font-semibold tracking-tight uppercase">BOOK THE ORCHESTRA</h2>
       <p className="font-sans text-white/50 mb-6 sm:mb-8 text-sm">Ready to turn your event into a 70s extravaganza? Drop us a line!</p>
       
       {status === 'error' && (

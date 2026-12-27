@@ -11,7 +11,7 @@ export default function Booking() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-12 sm:mb-20"
         >
-          <h1 className="font-display text-4xl sm:text-6xl text-white mb-6 uppercase tracking-tight">BOOKING & PRESS</h1>
+          <h1 className="font-display text-4xl sm:text-7xl text-white mb-6 font-black tracking-tighter uppercase">BOOKING & PRESS</h1>
           <p className="font-sans text-lg sm:text-xl text-white/60 max-w-2xl mx-auto">
             Book Satin Love Orchestra for your next event or get in touch with our team. Press resources will be available soon.
           </p>

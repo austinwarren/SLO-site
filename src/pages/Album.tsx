@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import posthog from 'posthog-js';
 import VinylRecord from '../components/VinylRecord';
 
@@ -19,11 +20,16 @@ const tracks = [
 
 export default function Album() {
   const playing = useRef<HTMLAudioElement | null>(null);
+  const reduceMotion = useReducedMotion();
 
   return (
-    <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-24">
-      <header className="mb-10 text-center">
-        <h1 className="font-display text-4xl font-black tracking-tighter sm:text-6xl">
+    <section className="mx-auto max-w-4xl px-4 pt-14 pb-16 sm:px-6 sm:pt-20 sm:pb-24">
+      <motion.header
+        initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="mb-10 text-center"
+      >
+        <h1 className="font-display text-4xl font-black tracking-tighter sm:text-7xl">
           LOVE O&apos;CLOCK
         </h1>
         <p className="mt-4 text-sm font-semibold uppercase tracking-wider text-neutral-400">
@@ -32,7 +38,7 @@ export default function Album() {
         <p className="mt-3 text-base leading-relaxed text-white/70 sm:text-lg">
           12 original songs blending funk, disco, and soul.
         </p>
-      </header>
+      </motion.header>
       <ol className="divide-y divide-white/10 rounded-[2rem] border border-white/10 bg-white/5 px-5 sm:px-8">
         {tracks.map(([title, filename]) => (
           <li key={filename} className="grid items-center gap-3 py-5 sm:grid-cols-2 sm:gap-6">
