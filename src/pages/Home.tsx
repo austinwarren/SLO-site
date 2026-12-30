@@ -129,9 +129,11 @@ export default function Home() {
             <ShowCard
               date="Dec 31"
               city="Graduate by Hilton · Eugene, OR"
-              venue="NEW YEAR'S EVE 2026 — A SEA OF COLOR"
+              venue="NEW YEAR'S EVE 2026"
+              subtitle="A SEA OF COLOR"
               time="8 PM – 12:30 AM"
               details="Celebrate 30 years of Satin Love Orchestra with two live sets, two New Year's countdowns, and an all-new SLO afterparty. Tickets are $89 per person; ages 21+."
+              attire="Wear your favorite color!"
               flyerVideo={nyeVideo}
               flyerAlt="Satin Love Orchestra's 30th Fantastic Voyage New Year's Eve 2026 event video"
               ticketUrl="https://satinlove2026.eventbrite.com/"
