@@ -84,7 +84,7 @@ export default function Home() {
               </h1>
 
               <p className="font-sans text-lg md:text-xl text-white/70 mb-8 max-w-xl font-medium leading-relaxed">
-                Discolicious 70s-inspired sensational band, we will belt out the disco-funk in you all.
+                A specialty 70s-era disco-funk show band celebrating 30 years in 2027!
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4">
