@@ -41,6 +41,9 @@ jobs:
           VITE_PUBLIC_POSTHOG_HOST: ${{ secrets.VITE_PUBLIC_POSTHOG_HOST }}
         run: npm run build
 
+      - name: Verify static SEO pages
+        run: npm run check:seo
+
       - name: Add SPA fallback
         run: cp dist/index.html dist/404.html
 

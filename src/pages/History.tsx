@@ -103,17 +103,17 @@ export default function HistoryPage() {
               <h2 className="font-display text-5xl text-white font-black tracking-tighter uppercase">BORN IN THE LOVE</h2>
               <p className="font-sans text-lg text-white/60 leading-relaxed">
                 Since 1997, SATIN LOVE ORCHESTRA has been delivering an electrifying
-                celebration of music, dance, and pure 70s-inspired fun up and down the west coast.
+                celebration of music and dance from Eugene to Portland and across the Pacific Northwest.
                 This powerhouse 11-piece band ignites every stage with soaring vocals, blazing horns,
                 infectious grooves, and a high-octane show packed with the decade’s biggest hits.
-                From disco classics to rock anthems and soulful favorites,
-                Satin Love Orchestra keeps crowds dancing all night long.
+                A classic ’70s dance band for festivals, park concerts, and county fairs,
+                SLO brings family-friendly live entertainment for all ages.
               </p>
             </div>
             <div>
               <img
                 src={coverImage}
-                alt="Satin Love Orchestra"
+                alt="Satin Love Orchestra band members"
                 className="w-full rounded-[2.5rem] shadow-2xl border border-white/10 object-cover"
                 referrerPolicy="no-referrer"
               />

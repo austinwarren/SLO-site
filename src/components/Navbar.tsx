@@ -9,11 +9,11 @@ export default function Navbar() {
 
   const navLinks = [
     { name: 'Home', path: '/', icon: Home },
-    { name: 'Playlist', path: '/playlist', icon: Music },
+    { name: 'Playlist', path: '/playlist/', icon: Music },
     { name: 'Album', path: '/album/', icon: Disc3 },
-    { name: 'Booking', path: '/booking', icon: Calendar },
-    { name: 'Gallery', path: '/gallery', icon: ImageIcon },
-    { name: 'About', path: '/about', icon: MicVocal },
+    { name: 'Booking', path: '/booking/', icon: Calendar },
+    { name: 'Gallery', path: '/gallery/', icon: ImageIcon },
+    { name: 'About', path: '/about/', icon: MicVocal },
   ];
 
   return (

@@ -84,15 +84,15 @@ export default function Home() {
               </h1>
 
               <p className="font-sans text-lg md:text-xl text-white/70 mb-8 max-w-xl font-medium leading-relaxed">
-                A specialty 70s-era disco-funk show band celebrating 30 years in 2027!
+                A specialty ’70s-era disco-funk show band. Celebrating 30 years in 2027!
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link to="/booking" className="px-8 py-4 bg-white text-black font-bold text-sm rounded-full hover:bg-neutral-200 transition-all flex items-center justify-center gap-2">
+                <Link to="/booking/" className="px-8 py-4 bg-white text-black font-bold text-sm rounded-full hover:bg-neutral-200 transition-all flex items-center justify-center gap-2">
                   BOOK THE BAND
                   <ArrowRight size={18} />
                 </Link>
-                <Link to="/gallery" className="px-8 py-4 border border-white/30 text-white font-bold text-sm rounded-full hover:bg-white/10 transition-all flex items-center justify-center gap-2">
+                <Link to="/gallery/" className="px-8 py-4 border border-white/30 text-white font-bold text-sm rounded-full hover:bg-white/10 transition-all flex items-center justify-center gap-2">
                   VIEW GALLERY
                 </Link>
               </div>
@@ -107,7 +107,7 @@ export default function Home() {
               <div className="absolute -inset-4 bg-white/5 rounded-[3rem] blur-2xl -z-10" />
               <img
                 src={coverImage}
-                alt="Satin Love Orchestra Band"
+                alt="Satin Love Orchestra posing beside a vintage car"
                 className="rounded-[2.5rem] shadow-2xl border border-white/10 w-full aspect-square object-cover object-left"
                 referrerPolicy="no-referrer"
               />

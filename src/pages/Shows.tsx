@@ -13,7 +13,7 @@ export default function Booking() {
         >
           <h1 className="font-display text-4xl sm:text-7xl text-white mb-6 font-black tracking-tighter uppercase">BOOKING & PRESS</h1>
           <p className="font-sans text-lg sm:text-xl text-white/60 max-w-2xl mx-auto">
-            Book Satin Love Orchestra for your next event or get in touch with our team. Press resources will be available soon.
+            Live entertainment for corporate events, special events, and private parties throughout Portland, Eugene, and the Pacific Northwest.
           </p>
         </motion.div>
 

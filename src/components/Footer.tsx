@@ -9,7 +9,7 @@ export default function Footer() {
           <div>
             <h3 className="font-display text-2xl mb-6 font-black tracking-tighter">SATIN LOVE ORCHESTRA</h3>
             <p className="font-sans text-white/50 leading-relaxed text-sm">
-              Bringing the heat of the 70s to your stage. Disco, Funk, and everything in between.
+              Bringing ’70s disco-funk to Portland, Eugene, and stages across Oregon and the Pacific Northwest.
             </p>
           </div>
 
